@@ -3,7 +3,7 @@ set -euo pipefail
 
 sudo pacman -S --noconfirm stow
 mkdir -p ~/.config ~/.local/share
-mkdir -p ~/Pictures/Screenshots/ 
+mkdir -p ~/Pictures/Screenshots/
 mv ./dotfiles ~/
 cd ~/dotfiles/
 stow sway starship zsh emacs
@@ -16,49 +16,49 @@ cd ~
 rm -rf paru
 
 utilpkgs=(
-    tmux
-    ripgrep
-    fd
-    man-db
-    man-pages
-    pacman-contrib
-    xdg-user-dirs
-    bluez
-    bluez-utils
-    htop
-    fastfetch
-    curl
-    cmake
-    clang
-    sqlite
+  tmux
+  ripgrep
+  fd
+  man-db
+  man-pages
+  pacman-contrib
+  xdg-user-dirs
+  bluez
+  bluez-utils
+  htop
+  fastfetch
+  curl
+  cmake
+  clang
+  sqlite
 )
 sudo pacman -S --needed --noconfirm "${utilpkgs[@]}"
 sudo timedatectl set-ntp true
-sudo pacman -S pipewire pipewire-pulse pipewire-alsa wireplumber
+sudo pacman --needed -S pipewire pipewire-pulse pipewire-alsa wireplumber
 
 waylandpkgs=(
-    sway
-    swaybg
-    swayidle
-    swaylock
-    swaync
-    libnotify
-    foot
-    grim
-    slurp
-    wl-clipboard
-    ly
-    kitty
-    fuzzel
-    polkit
-    polkit-gnome
-    brightnessctl
-    playerctl
-    pavucontrol
-    xdg-desktop-portal
-    xdg-desktop-portal-wlr
-    xdg-desktop-portal-gtk
-    xorg-xwayland
+  sway
+  swaybg
+  swayidle
+  swaylock
+  swaync
+  libnotify
+  foot
+  grim
+  slurp
+  wl-clipboard
+  ly
+  kitty
+  fuzzel
+  polkit
+  polkit-gnome
+  brightnessctl
+  playerctl
+  pavucontrol
+  xdg-desktop-portal
+  xdg-desktop-portal-wlr
+  xdg-desktop-portal-gtk
+  xorg-xwayland
 )
 sudo pacman -S --needed --noconfirm "${waylandpkgs[@]}"
 
@@ -74,7 +74,7 @@ rustup component add rust-analyzer
 sudo pacman -S --needed --noconfirm go gopls golangci-lint python ruff shellcheck lazygit r gcc-fortran
 
 sudo pacman -S --needed --noconfirm tlp
-sudo tee /etc/tlp.d/01-battery.conf > /dev/null << 'EOF'
+sudo tee /etc/tlp.d/01-battery.conf >/dev/null <<'EOF'
 START_CHARGE_THRESH_BAT0=0
 STOP_CHARGE_THRESH_BAT0=60
 EOF
@@ -86,8 +86,8 @@ sudo pacman -S --needed --noconfirm snapper snap-pac
 
 paru -S --needed brave-origin-bin visual-studio-code-bin
 
-sudo pacman -S docker docker-compose docker-buildx lazydocker
-sudo systemctl enable --now docker.socket
-sudo usermod -aG docker "$USER"
+#sudo pacman -S --needed docker docker-compose docker-buildx lazydocker
+#sudo systemctl enable --now docker.socket
+#sudo usermod -aG docker "$USER"
 
 echo "Post-install packages complete."
